@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>تسجيل الدخول</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f8;
+      direction: rtl;
+    }
+    .box {
+      width: 320px;
+      margin: 120px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+    button {
+      background: #1e88e5;
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #1565c0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>تسجيل الدخول</h2>
+    <input type="text" id="code" placeholder="اكتب كود الطالب" />
+    <button onclick="login()">دخول</button>
+  </div>
+
+  <script>
+    // 👨‍🎓 أكواد الطلبة
+    const students = {
+      "577723": "أحمد علي",
+      "536361": "محمد اسامه",
+      "112773": "عمر ربيع"
+    };
+
+    // 👑 كود المدير
+    const adminCode = "ADMIN123";
+
+    function login() {
+      let code = document.getElementById("code").value.trim();
+
+      if (code === "") {
+        alert("من فضلك اكتب كود الطالب");
+        return;
+      }
+
+      // دخول المدير
+      if (code === adminCode) {
+        localStorage.setItem("username", "مدير المنصة");
+        localStorage.setItem("role", "admin");
+        window.location.href = "platform.html";
+        return;
+      }
+
+      // دخول طالب
+      if (students[code]) {
+        localStorage.setItem("username", students[code]);
+        localStorage.setItem("role", "student");
+        localStorage.setItem("student_code", code);
+        window.location.href = "platform.html";
+      } else {
+        alert("❌ كود غير صحيح");
+      }
+    }
+  </script>
+
+</body>
+</html>
